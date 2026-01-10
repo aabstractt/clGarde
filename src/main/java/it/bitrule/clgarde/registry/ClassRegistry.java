@@ -33,16 +33,6 @@ public final class ClassRegistry {
 
             final YamlConfiguration configuration = YamlConfiguration.loadConfiguration(file);
 
-            final String displayName = configuration.getString("display_name");
-            if (displayName == null || displayName.isBlank()) {
-                throw new IllegalStateException("Could not find the display name in the class file: " + fileName);
-            }
-
-            final String materialName = configuration.getString("material");
-            if (materialName == null || materialName.isBlank()) {
-                throw new IllegalStateException("Could not find the material name in the class file: " + fileName);
-            }
-
             final ConfigurationSection buffsSection = configuration.getConfigurationSection("buffs");
             if (buffsSection == null) {
                 throw new IllegalStateException("Could not find the buffs section in the class file: " + fileName);
