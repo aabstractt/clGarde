@@ -18,10 +18,6 @@ apply plugin: PublishPlugin
 apply plugin: CommonPlugin
 
 repositories {
-    // VaultAPI Repository
-    maven {
-        url = uri('https://jitpack.io')
-    }
     // PlaceholderAPI Repository
     maven { url = 'https://repo.extendedclip.com/releases/' }
 }
@@ -29,13 +25,15 @@ repositories {
 dependencies {
     paperweight.paperDevBundle("1.20.4-R0.1-SNAPSHOT")
 
-    compileOnly libs.annotations.get()
+    implementation libs.google.guice.get()
+    compileOnly 'dev.triumphteam:triumph-gui:3.1.13'
+    compileOnly libs.bundles.general
+    compileOnly libs.bundles.lamp
+    compileOnly libs.mongodb.get()
 
-    compileOnly libs.lombok.get()
-    annotationProcessor libs.lombok.get()
-
-    testCompileOnly libs.lombok.get()
     testAnnotationProcessor libs.lombok.get()
+    annotationProcessor libs.lombok.get()
+    testCompileOnly libs.lombok.get()
 }
 
 tasks {
@@ -72,10 +70,12 @@ java {
 }
 
 bukkitPluginYaml {
-    main = "it.bitrule.drusk.Drusk"
+    main = "it.bitrule.clgarde.Main"
     apiVersion = "1.20"
     version = "${project.version}"
     authors = ["bitrule"]
     description = "${findProperty("plugin-description")}"
     name = "${findProperty("plugin-name")}"
+
+    softDepend = [ "cGarde" ]
 }

@@ -1,0 +1,40 @@
+slot: 16
+icon:
+  material: "BOW"
+  display_name: "<red>Archer</red>"
+  lore:
+    - "&7"
+    - "&7Ranged specialist"
+    - "&7Bonus damage with bows"
+    - "&7Penalties for melee combat"
+
+normal_speed: 1.0d
+crouch_speed: 1.0d
+max_health: 20.0d
+armor_value: 0.0d
+attack_cooldown: 1.0d
+shield_durability: 1.0d
+fall_damage_reduction: 0.0d
+
+buffs:
+  '0':
+    crouch_speed: 1.5d # 50% extra speed
+    normal_speed: 1.5d # 50% extra speed
+    condition: always
+    type: movement
+  '1':
+    condition: always
+    type: critical_chance
+    value: 0.5
+  '2':
+    condition: always
+    type: resistance
+    value: 0.5
+
+weapon_multipliers:
+  sword: 0.6
+  dagger: 0.7
+  bow: 1.5
+  heavy_weapon: 0.5
+  shield: 0.6
+  unarmed: 0.7
