@@ -7,20 +7,30 @@ import it.bitrule.clgarde.component.User;
 import it.bitrule.clgarde.manager.UserManager;
 import it.bitrule.clgarde.registry.ClassRegistry;
 import lombok.NonNull;
-import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 
 import java.util.Map;
 
-@RequiredArgsConstructor
 public final class ShowClassesMenuUseCase {
 
     private final @NonNull ClassRegistry classRegistry;
     private final @NonNull UserManager userManager;
 
     private final @NonNull Component title;
-    private final @NonNull int rows;
+    private final int rows;
+
+    public ShowClassesMenuUseCase(
+            final @NonNull ClassRegistry classRegistry,
+            final @NonNull UserManager userManager,
+            final @NonNull Component title,
+            final int rows
+    ) {
+        this.classRegistry = classRegistry;
+        this.userManager = userManager;
+        this.title = title;
+        this.rows = rows;
+    }
 
     public void execute(final @NonNull Player player) {
         final User user = this.userManager.getIfPresent(player.getUniqueId());

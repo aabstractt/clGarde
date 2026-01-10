@@ -1,6 +1,7 @@
 package it.bitrule.clgarde.guice;
 
 import com.google.inject.AbstractModule;
+import com.google.inject.Provides;
 import com.google.inject.Singleton;
 import com.google.inject.multibindings.ProvidesIntoSet;
 import it.bitrule.clgarde.guice.service.BukkitListenersRegistrationService;
@@ -9,8 +10,10 @@ import it.bitrule.clgarde.manager.UserManager;
 import it.bitrule.clgarde.registry.ClassRegistry;
 import it.bitrule.clgarde.usecase.ApplyMovementAttributesUseCase;
 import it.bitrule.clgarde.usecase.ApplyShieldDamageUseCase;
+import it.bitrule.clgarde.usecase.ShowClassesMenuUseCase;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.slf4j.Logger;
 
@@ -45,8 +48,32 @@ public final class MainModule extends AbstractModule {
         this.bind(Logger.class).toInstance(this.plugin.getComponentLogger());
         this.bind(ApplyMovementAttributesUseCase.class).asEagerSingleton();
         this.bind(ApplyShieldDamageUseCase.class).asEagerSingleton();
+
         this.bind(ClassRegistry.class).asEagerSingleton();
         this.bind(UserManager.class).asEagerSingleton();
+    }
+
+    @Provides @Singleton
+    public @NonNull ShowClassesMenuUseCase provideShowClassesMenuUseCase(
+            final @NonNull ClassRegistry classRegistry,
+            final @NonNull UserManager userManager
+    ) {
+        final String title = this.plugin.getConfig().getString("gui.title");
+        if (title == null || title.isBlank()) {
+            throw new IllegalStateException("Could not find the gui title");
+        }
+
+        final int rows = this.plugin.getConfig().getInt("gui.rows");
+        if (rows <= 0) {
+            throw new IllegalStateException("Could not find the gui rows");
+        }
+
+        return new ShowClassesMenuUseCase(
+                classRegistry,
+                userManager,
+                MiniMessage.miniMessage().deserialize(title),
+                rows
+        );
     }
 
     @ProvidesIntoSet @Singleton
